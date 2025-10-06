@@ -13,7 +13,7 @@ C_DEPS += \
 src/smc_gen/r_bsp/mcu/rl78_g23/mcu_clocks.d 
 
 # Each subdirectory must supply rules for building sources it contributes
-src/smc_gen/r_bsp/mcu/rl78_g23/%.obj: ../src/smc_gen/r_bsp/mcu/rl78_g23/%.c src/smc_gen/r_bsp/mcu/rl78_g23/Compiler.sub
+src/smc_gen/r_bsp/mcu/rl78_g23/%.obj: ../src/smc_gen/r_bsp/mcu/rl78_g23/%.c 
 	@echo 'Scanning and building file: $<'
 	@echo 'Invoking: Scanner and Compiler'
 	@echo src\smc_gen\r_bsp\mcu\rl78_g23\cDepSubCommand.tmp=

@@ -35,11 +35,9 @@
 #include <stdint.h>
 #include <string.h>
 
-#define SIZEOF_HEAP  0x100      /* 堆大小：0x200 = 512字节 */
-
+#define SIZEOF_HEAP  0x150      /* 堆大小：0x100 = 256字节 */
 /* 定义堆区数组，分配给 malloc/free 使用 */
 char _REL_sysheap[SIZEOF_HEAP];
-
 /* 定义堆区大小变量，供库函数使用 */
 size_t _REL_sizeof_sysheap = SIZEOF_HEAP;
 
@@ -48,11 +46,11 @@ volatile uint16_t  g_size2       = 15;    // 申请大小（可改）
 volatile uint16_t  g_size3       = 30;    // 申请大小（可改）
 volatile uint16_t  g_size4       = 50;    // 申请大小（可改）
 volatile uint16_t  g_size5       = 100;    // 申请大小（可改）
-volatile uintptr_t g_addr1      = 0;      // 第一次 malloc 得到的地址
-volatile uintptr_t g_addr2      = 0;      // 第二次 malloc 得到的地址（同尺寸）
-volatile uintptr_t g_addr3      = 0;      // 第二次 malloc 得到的地址（同尺寸）
-volatile uintptr_t g_addr4      = 0;      // 第二次 malloc 得到的地址（同尺寸）
-volatile uintptr_t g_addr5      = 0;      // 第二次 malloc 得到的地址（同尺寸）
+volatile uint16_t g_addr1      = 0;      // 第一次 malloc 得到的地址
+volatile uint16_t g_addr2      = 0;      // 第二次 malloc 得到的地址（同尺寸）
+volatile uint16_t g_addr3      = 0;      // 第二次 malloc 得到的地址（同尺寸）
+volatile uint16_t g_addr4      = 0;      // 第二次 malloc 得到的地址（同尺寸）
+volatile uint16_t g_addr5      = 0;      // 第二次 malloc 得到的地址（同尺寸）
 volatile uint8_t   g_pat1        = 0x1;   // 写入图案
 volatile uint8_t   g_pat2        = 0x2;   // 写入图案
 volatile uint8_t   g_pat3        = 0x3;   // 写入图案
@@ -72,7 +70,7 @@ void main(void)
     uint8_t *p = (uint8_t*)malloc(g_size1);
     BSP_NOP();
     if(!p){ g_fail_code=101; goto END; }
-    g_addr1 = (uintptr_t)p;
+    g_addr1 = (uint16_t)p;
 
     memset(p, g_pat1, g_size1);
     BSP_NOP();
@@ -84,7 +82,7 @@ void main(void)
     // 再次按同尺寸申请，观察地址是否复用
     p = (uint8_t*)malloc(g_size2);
     if(!p){ g_fail_code=201; goto END; }
-    g_addr2 = (uintptr_t)p;
+    g_addr2 = (uint16_t)p;
 
     memset(p, g_pat2, g_size2);
     BSP_NOP();
@@ -95,21 +93,21 @@ void main(void)
     p = (uint8_t*)malloc(g_size3);
     BSP_NOP();
     if(!p){ g_fail_code=301; goto END; }
-    g_addr3 = (uintptr_t)p;
+    g_addr3 = (uint16_t)p;
     memset(p, g_pat3, g_size3);
     BSP_NOP();
 
     p = (uint8_t*)malloc(g_size4);
     BSP_NOP();
     if(!p){ g_fail_code=401; goto END; }
-    g_addr4 = (uintptr_t)p;
+    g_addr4 = (uint16_t)p;
     memset(p, g_pat4, g_size4);
     BSP_NOP();
 
     p = (uint8_t*)malloc(g_size5);
     BSP_NOP();
     if(!p){ g_fail_code=501; goto END; }
-    g_addr5 = (uintptr_t)p;
+    g_addr5 = (uint16_t)p;
     memset(p, g_pat5, g_size5);
     BSP_NOP();
 

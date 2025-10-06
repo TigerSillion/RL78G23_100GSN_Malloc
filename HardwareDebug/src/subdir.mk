@@ -13,7 +13,7 @@ C_DEPS += \
 src/RL78G23_100GSN_Malloc.d 
 
 # Each subdirectory must supply rules for building sources it contributes
-src/%.obj: ../src/%.c src/Compiler.sub
+src/%.obj: ../src/%.c 
 	@echo 'Scanning and building file: $<'
 	@echo 'Invoking: Scanner and Compiler'
 	@echo src\cDepSubCommand.tmp=
