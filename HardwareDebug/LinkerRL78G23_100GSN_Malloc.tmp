@@ -1,0 +1,30 @@
+-MAKEUD="C:\A_sw_workspace\e2s_workspace\e2workspace_202307\RL78G23_100GSN_Malloc\HardwareDebug/RL78G23_100GSN_Malloc_l.ud" 
+-device="C:/Users/a5140073/.eclipse/com.renesas.platform_1297214930/DebugComp/RL78/RL78/Common/DR7F100GSN.DVF" 
+-list="RL78G23_100GSN_Malloc.map" 
+-show=all 
+-nooptimize 
+-entry=_start 
+-auto_section_layout 
+-security_id=00000000000000000000 
+-debug_monitor=BFE00-BFFFF 
+-user_opt_byte=EF3AE8 
+-ocdbg=84 
+-ocdtr 
+-input=".\src/smc_gen/r_bsp/board/generic_rl78_g23\stkinit.obj"
+-input=".\src/smc_gen/r_bsp/mcu/all\cstart.obj"
+-input=".\src/smc_gen/r_bsp/mcu/all\r_bsp_common_ccrl.obj"
+-input=".\src\RL78G23_100GSN_Malloc.obj"
+-input=".\src/smc_gen/general\r_cg_systeminit.obj"
+-input=".\src/smc_gen/r_bsp/board/generic_rl78_g23\hdwinit.obj"
+-input=".\src/smc_gen/r_bsp/board/generic_rl78_g23\r_bsp_init.obj"
+-input=".\src/smc_gen/r_bsp/mcu/all\r_bsp_common.obj"
+-input=".\src/smc_gen/r_bsp/mcu/rl78_g23\mcu_clocks.obj"
+-library="C:\Program Files (x86)\Renesas\RL78\1_12_1\lib\rl78em4s99.lib"
+-library="C:\Program Files (x86)\Renesas\RL78\1_12_1\lib\rl78em4r.lib"
+-library="C:\Program Files (x86)\Renesas\RL78\1_12_1\lib\malloc_n.lib"
+-output="RL78G23_100GSN_Malloc.abs" 
+-debug 
+-nocompress 
+-rom=.data=.dataR,.sdata=.sdataR 
+-nomessage 
+-nologo

@@ -1,0 +1,12 @@
+-cpu=S3
+-c
+-dev="C:/Users/a5140073/.eclipse/com.renesas.platform_1297214930/DebugComp/RL78/RL78/Common/DR7F100GSN.DVF"
+-MAKEUD="C:\A_sw_workspace\e2s_workspace\e2workspace_202307\RL78G23_100GSN_Malloc\HardwareDebug\src\smc_gen\r_bsp\mcu\rl78_g23"
+-I "C:\A_sw_workspace\e2s_workspace\e2workspace_202307\RL78G23_100GSN_Malloc\src\smc_gen\r_bsp"
+-I "C:\A_sw_workspace\e2s_workspace\e2workspace_202307\RL78G23_100GSN_Malloc\src\smc_gen"
+-I "C:\A_sw_workspace\e2s_workspace\e2workspace_202307\RL78G23_100GSN_Malloc\src\smc_gen\r_pincfg"
+-I "C:\A_sw_workspace\e2s_workspace\e2workspace_202307\RL78G23_100GSN_Malloc\src\smc_gen\general"
+-I "C:\A_sw_workspace\e2s_workspace\e2workspace_202307\RL78G23_100GSN_Malloc\src\smc_gen\r_config"
+-character_set=utf8
+-lang=c99
+-g
