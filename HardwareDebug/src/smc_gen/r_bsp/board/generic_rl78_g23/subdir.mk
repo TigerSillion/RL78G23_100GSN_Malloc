@@ -25,7 +25,7 @@ src/smc_gen/r_bsp/board/generic_rl78_g23/hdwinit.d \
 src/smc_gen/r_bsp/board/generic_rl78_g23/r_bsp_init.d 
 
 # Each subdirectory must supply rules for building sources it contributes
-src/smc_gen/r_bsp/board/generic_rl78_g23/%.obj: ../src/smc_gen/r_bsp/board/generic_rl78_g23/%.c 
+src/smc_gen/r_bsp/board/generic_rl78_g23/%.obj: ../src/smc_gen/r_bsp/board/generic_rl78_g23/%.c src/smc_gen/r_bsp/board/generic_rl78_g23/Compiler.sub
 	@echo 'Scanning and building file: $<'
 	@echo 'Invoking: Scanner and Compiler'
 	@echo src\smc_gen\r_bsp\board\generic_rl78_g23\cDepSubCommand.tmp=

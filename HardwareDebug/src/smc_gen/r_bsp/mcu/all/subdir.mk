@@ -37,7 +37,7 @@ src/smc_gen/r_bsp/mcu/all/%.obj: ../src/smc_gen/r_bsp/mcu/all/%.asm
 	@echo 'Finished Scanning and building: $<'
 	@echo ''
 
-src/smc_gen/r_bsp/mcu/all/%.obj: ../src/smc_gen/r_bsp/mcu/all/%.c 
+src/smc_gen/r_bsp/mcu/all/%.obj: ../src/smc_gen/r_bsp/mcu/all/%.c src/smc_gen/r_bsp/mcu/all/Compiler.sub
 	@echo 'Scanning and building file: $<'
 	@echo 'Invoking: Scanner and Compiler'
 	@echo src\smc_gen\r_bsp\mcu\all\cDepSubCommand.tmp=

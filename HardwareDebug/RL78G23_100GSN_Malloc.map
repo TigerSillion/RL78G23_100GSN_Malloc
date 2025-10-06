@@ -1,4 +1,4 @@
-Renesas Optimizing Linker (V3.05.00 )             06-Oct-2025 11:41:24
+Renesas Optimizing Linker (V3.05.00 )             06-Oct-2025 15:36:08
 
 *** Options ***
 
@@ -48,7 +48,7 @@ SECTION                            START      END         SIZE   ALIGN
 .sdata
                                   00000080  00000080         0   2
 .data
-                                  00000082  000000b3        32   2
+                                  00000082  000000bf        3e   2
 .option_byte
                                   000000c0  000000c3         4   1
 .security_id
@@ -58,11 +58,11 @@ SECTION                            START      END         SIZE   ALIGN
 .text
                                   000000d8  0000015a        83   1
 .textf
-                                  0000015b  00000591       437   1
+                                  0000015b  00000549       3ef   1
 .RLIB
-                                  00000592  00000896       305   1
+                                  0000054a  0000084e       305   1
 .SLIB
-                                  00000897  00000a28       192   1
+                                  0000084f  00000908        ba   1
 .const
                                   00003000  00003067        68   2
 .monitor2
@@ -70,7 +70,7 @@ SECTION                            START      END         SIZE   ALIGN
 .bss
                                   000f3f00  000f3fff       100   2
 .dataR
-                                  000f4000  000f4031        32   2
+                                  000f4000  000f403d        3e   2
 .sbss
                                   000ffe20  000ffe20         0   2
 .sdataR
@@ -78,9 +78,9 @@ SECTION                            START      END         SIZE   ALIGN
 
 *** Total Section Size ***
 
-RAMDATA SECTION:  00000132 Byte(s)
-ROMDATA SECTION:  00000332 Byte(s)
-PROGRAM SECTION:  00000951 Byte(s)
+RAMDATA SECTION:  0000013e Byte(s)
+ROMDATA SECTION:  0000033e Byte(s)
+PROGRAM SECTION:  00000831 Byte(s)
 
 *** Symbol List ***
 
@@ -96,9 +96,9 @@ FILE=rlink_generates_04
 
 SECTION=.data
 FILE=.\src\RL78G23_100GSN_Malloc.obj
-                                  00000082  000000a9        28
+                                  00000082  000000b5        34
 FILE=_REL_mdata
-                                  000000aa  000000b3         a
+                                  000000b6  000000bf         a
 
 SECTION=.option_byte
 FILE=rlink_generates_01
@@ -144,83 +144,75 @@ FILE=.\src\smc_gen\r_bsp\board\generic_rl78_g23\stkinit.obj
   LSTINIT3
                                   0000019e         0   none ,l         2
 FILE=.\src\RL78G23_100GSN_Malloc.obj
-                                  0000019f  000002c6       128
-  _sum8@1
-                                  0000019f        1b   func ,l         2
+                                  0000019f  0000027e        e0
   _main
-                                  000001ba       10d   func ,g         1
+                                  0000019f        e0   func ,g         1
 FILE=.\src\smc_gen\general\r_cg_systeminit.obj
-                                  000002c7  000002d6        10
+                                  0000027f  0000028e        10
   _R_Systeminit
-                                  000002c7        10   func ,g         1
+                                  0000027f        10   func ,g         1
 FILE=.\src\smc_gen\r_bsp\board\generic_rl78_g23\hdwinit.obj
-                                  000002d7  000002e0         a
+                                  0000028f  00000298         a
   _hdwinit
-                                  000002d7         a   func ,g         1
+                                  0000028f         a   func ,g         1
 FILE=.\src\smc_gen\r_bsp\board\generic_rl78_g23\r_bsp_init.obj
-                                  000002e1  000002eb         b
+                                  00000299  000002a3         b
   _bsp_init_system
-                                  000002e1         7   func ,g         1
+                                  00000299         7   func ,g         1
   _bsp_init_hardware
-                                  000002e8         4   func ,g         1
+                                  000002a0         4   func ,g         1
 FILE=.\src\smc_gen\r_bsp\mcu\all\r_bsp_common.obj
-                                  000002ec  00000503       218
+                                  000002a4  000004bb       218
   _R_BSP_GetFclkFreqHz
-                                  000002ec         4   func ,g         0
+                                  000002a4         4   func ,g         0
   _R_BSP_SoftwareDelay
-                                  000002f0       214   func ,g         0
+                                  000002a8       214   func ,g         0
 FILE=.\src\smc_gen\r_bsp\mcu\rl78_g23\mcu_clocks.obj
-                                  00000504  00000591        8e
+                                  000004bc  00000549        8e
   _get_fclk_freq_hz
-                                  00000504        69   func ,g         2
+                                  000004bc        69   func ,g         2
   _mcu_clock_setup
-                                  0000056d        25   func ,g         1
+                                  00000525        25   func ,g         1
 
 SECTION=.RLIB
 FILE=memset
-                                  00000592  0000059f         e
+                                  0000054a  00000557         e
   _memset
-                                  00000592         0   none ,g         1
+                                  0000054a         0   none ,g         5
 FILE=_COM_llmul
-                                  000005a0  000005e9        4a
+                                  00000558  000005a1        4a
   __COM_llmul
-                                  000005a0         0   none ,g         1
+                                  00000558         0   none ,g         1
   __REL_llmul_addh
-                                  000005d8         0   none ,g         2
+                                  00000590         0   none ,g         2
 FILE=_COM_ulldiv
-                                  000005ea  00000613        2a
+                                  000005a2  000005cb        2a
   __COM_ulldiv
-                                  000005ea         0   none ,g         3
+                                  000005a2         0   none ,g         3
 FILE=_COM_lmul
-                                  00000614  0000062e        1b
+                                  000005cc  000005e6        1b
   __COM_lmul
-                                  00000614         0   none ,g         2
+                                  000005cc         0   none ,g         2
 FILE=_COM_mulul
-                                  0000062f  0000068b        5d
+                                  000005e7  00000643        5d
   __COM_mulul
-                                  0000062f         0   none ,g         1
+                                  000005e7         0   none ,g         1
 FILE=_REL_lldiv
-                                  0000068c  00000892       207
+                                  00000644  0000084a       207
   __REL_lldiv
-                                  000006a8         0   none ,g         1
+                                  00000660         0   none ,g         1
 FILE=_COM_mului
-                                  00000893  00000896         4
+                                  0000084b  0000084e         4
   __COM_mului
-                                  00000893         0   none ,g         4
+                                  0000084b         0   none ,g         4
 
 SECTION=.SLIB
-FILE=free
-                                  00000897  0000096e        d8
-  _free
-                                  00000897        11   func ,g         2
-  __REL_rlsmem
-                                  000008a8        c7   func ,g         0
 FILE=malloc
-                                  0000096f  00000a28        ba
+                                  0000084f  00000908        ba
   _malloc
-                                  0000096f        28   func ,g         5
+                                  0000084f        28   func ,g         5
   __REL_getmem
-                                  00000997        92   func ,g         1
+                                  00000877        92   func ,g         1
 
 SECTION=.const
 FILE=.\src\smc_gen\r_bsp\mcu\all\r_bsp_common.obj
@@ -246,52 +238,68 @@ FILE=.\src\RL78G23_100GSN_Malloc.obj
 
 SECTION=.dataR
 FILE=.\src\RL78G23_100GSN_Malloc.obj
-                                  000f4000  000f4027        28
+                                  000f4000  000f4033        34
   __REL_sizeof_sysheap
                                   000f4000         2   data ,g         2
-  _g_size
-                                  000f4002         2   data ,g         6
+  _g_size1
+                                  000f4002         2   data ,g         2
+  _g_size2
+                                  000f4004         2   data ,g         2
+  _g_size3
+                                  000f4006         2   data ,g         2
+  _g_size4
+                                  000f4008         2   data ,g         2
+  _g_size5
+                                  000f400a         2   data ,g         2
   _g_addr1
-                                  000f4004         4   data ,g         4
-  _g_addr2
-                                  000f4008         4   data ,g         4
-  _g_addr3
                                   000f400c         4   data ,g         2
-  _g_addr4
+  _g_addr2
                                   000f4010         4   data ,g         2
-  _g_addr5
+  _g_addr3
                                   000f4014         4   data ,g         2
-  _g_pat
-                                  000f4018         1   data ,g         2
-  _g_sum_w
-                                  000f401a         2   data ,g         2
-  _g_sum_r
-                                  000f401c         2   data ,g         2
-  _g_mis_cnt
-                                  000f401e         2   data ,g         3
-  _g_write_ok
+  _g_addr4
+                                  000f4018         4   data ,g         2
+  _g_addr5
+                                  000f401c         4   data ,g         2
+  _g_pat1
                                   000f4020         1   data ,g         1
-  _g_reused
+  _g_pat2
                                   000f4021         1   data ,g         1
+  _g_pat3
+                                  000f4022         1   data ,g         1
+  _g_pat4
+                                  000f4023         1   data ,g         1
+  _g_pat5
+                                  000f4024         1   data ,g         1
+  _g_sum_w
+                                  000f4026         2   data ,g         0
+  _g_sum_r
+                                  000f4028         2   data ,g         0
+  _g_mis_cnt
+                                  000f402a         2   data ,g         0
+  _g_write_ok
+                                  000f402c         1   data ,g         0
+  _g_reused
+                                  000f402d         1   data ,g         0
   _g_fail_code
-                                  000f4022         2   data ,g         1
+                                  000f402e         2   data ,g         1
   _g_done_sig
-                                  000f4024         4   data ,g         2
+                                  000f4030         4   data ,g         2
 FILE=_REL_mdata
-                                  000f4028  000f4031         a
+                                  000f4034  000f403d         a
   __mnext
-                                  000f4028         2   data ,g         2
+                                  000f4034         2   data ,g         2
   __pool
-                                  000f402a         4   data ,g         4
+                                  000f4036         4   data ,g         4
   __memt
-                                  000f402e         4   data ,g         7
+                                  000f403a         4   data ,g         3
 
 Absolute value symbols
 FILE=rlink_generates_05
   __s.textf
                                   0000015b         0   none ,g         0
   __e.textf
-                                  00000592         0   none ,g         0
+                                  0000054a         0   none ,g         0
   __s.text
                                   000000d8         0   none ,g         0
   __e.text
@@ -307,7 +315,7 @@ FILE=rlink_generates_05
   __s.data
                                   00000082         0   none ,g         0
   __e.data
-                                  000000b4         0   none ,g         0
+                                  000000c0         0   none ,g         0
   __s.sdata
                                   00000080         0   none ,g         0
   __e.sdata
@@ -323,7 +331,7 @@ FILE=rlink_generates_05
   __s.dataR
                                   000f4000         0   none ,g         0
   __e.dataR
-                                  000f4032         0   none ,g         0
+                                  000f403e         0   none ,g         0
   __s.sdataR
                                   000ffe20         0   none ,g         0
   __e.sdataR
@@ -333,13 +341,13 @@ FILE=rlink_generates_05
   __e.init_array
                                   00000080         0   none ,g         0
   __s.RLIB
-                                  00000592         0   none ,g         0
+                                  0000054a         0   none ,g         0
   __e.RLIB
-                                  00000897         0   none ,g         0
+                                  0000084f         0   none ,g         0
   __s.SLIB
-                                  00000897         0   none ,g         0
+                                  0000084f         0   none ,g         0
   __e.SLIB
-                                  00000a29         0   none ,g         0
+                                  00000909         0   none ,g         0
   __s.option_byte
                                   000000c0         0   none ,g         0
   __e.option_byte
@@ -478,186 +486,186 @@ No   Unit Name   Global.Symbol   Location External Infomation
 0003 r_bsp_common_ccrl
      SECTION=.text
                  _delay_wait
-                                 0000014f 0008(000004fd:.textf)
+                                 0000014f 0008(000004b5:.textf)
 0004 RL78G23_100GSN_Malloc
      SECTION=.textf
                  _main
-                                 000001ba 0002(00000148:.text)
+                                 0000019f 0002(00000148:.text)
      SECTION=.bss
                  __REL_sysheap
-                                 000f3f00 0018(000f4028:.dataR)
+                                 000f3f00 0017(000f4034:.dataR)
      SECTION=.dataR
                  __REL_sizeof_sysheap
-                                 000f4000 0014(000009e6:.SLIB)
-                                          0014(00000a03:.SLIB)
-                 _g_size
-                                 000f4002 0004(000001bc:.textf)
-                                          0004(000001d9:.textf)
-                                          0004(000001e5:.textf)
-                                          0004(000001fa:.textf)
-                                          0004(0000020c:.textf)
-                                          0004(00000231:.textf)
+                                 000f4000 0013(000008c6:.SLIB)
+                                          0013(000008e3:.SLIB)
+                 _g_size1
+                                 000f4002 0004(000001a0:.textf)
+                                          0004(000001bc:.textf)
+                 _g_size2
+                                 000f4004 0004(000001c9:.textf)
+                                          0004(000001e4:.textf)
+                 _g_size3
+                                 000f4006 0004(000001f1:.textf)
+                                          0004(0000020e:.textf)
+                 _g_size4
+                                 000f4008 0004(0000021a:.textf)
+                                          0004(0000023c:.textf)
+                 _g_size5
+                                 000f400a 0004(00000248:.textf)
+                                          0004(00000265:.textf)
                  _g_addr1
-                                 000f4004 0004(000001ce:.textf)
-                                          0004(000001d3:.textf)
-                                          0004(00000251:.textf)
-                                          0004(00000257:.textf)
+                                 000f400c 0004(000001b2:.textf)
+                                          0004(000001b6:.textf)
                  _g_addr2
-                                 000f4008 0004(00000243:.textf)
-                                          0004(00000247:.textf)
-                                          0004(0000024a:.textf)
-                                          0004(0000024d:.textf)
+                                 000f4010 0004(000001da:.textf)
+                                          0004(000001de:.textf)
                  _g_addr3
-                                 000f400c 0004(00000278:.textf)
-                                          0004(0000027c:.textf)
+                                 000f4014 0004(00000204:.textf)
+                                          0004(00000208:.textf)
                  _g_addr4
-                                 000f4010 0004(00000291:.textf)
-                                          0004(00000295:.textf)
+                                 000f4018 0004(00000232:.textf)
+                                          0004(00000236:.textf)
                  _g_addr5
-                                 000f4014 0004(000002aa:.textf)
-                                          0004(000002ae:.textf)
-                 _g_pat
-                                 000f4018 0004(000001d6:.textf)
-                                          0004(00000200:.textf)
+                                 000f401c 0004(0000025b:.textf)
+                                          0004(0000025f:.textf)
+                 _g_pat1
+                                 000f4020 0004(000001b9:.textf)
+                 _g_pat2
+                                 000f4021 0004(000001e1:.textf)
+                 _g_pat3
+                                 000f4022 0004(0000020b:.textf)
+                 _g_pat4
+                                 000f4023 0004(00000239:.textf)
+                 _g_pat5
+                                 000f4024 0004(00000262:.textf)
                  _g_sum_w
-                                 000f401a 0004(000001ed:.textf)
-                                          0004(00000220:.textf)
+                                 000f4026
                  _g_sum_r
-                                 000f401c 0004(00000213:.textf)
-                                          0004(0000021d:.textf)
+                                 000f4028
                  _g_mis_cnt
-                                 000f401e 0004(000001f2:.textf)
-                                          0004(00000205:.textf)
-                                          0004(00000216:.textf)
+                                 000f402a
                  _g_write_ok
-                                 000f4020 0004(00000228:.textf)
+                                 000f402c
                  _g_reused
-                                 000f4021 0004(0000025e:.textf)
+                                 000f402d
                  _g_fail_code
-                                 000f4022 0004(000002b6:.textf)
+                                 000f402e 0004(0000022a:.textf)
                  _g_done_sig
-                                 000f4024 0004(000002bc:.textf)
-                                          0004(000002c2:.textf)
+                                 000f4030 0004(00000274:.textf)
+                                          0004(0000027a:.textf)
      SECTION=.data
 0005 r_cg_systeminit
      SECTION=.textf
                  _R_Systeminit
-                                 000002c7 0006(000002da:.textf)
+                                 0000027f 0006(00000292:.textf)
 0006 hdwinit
      SECTION=.textf
                  _hdwinit
-                                 000002d7 0007(000002e9:.textf)
+                                 0000028f 0007(000002a1:.textf)
 0007 r_bsp_init
      SECTION=.textf
                  _bsp_init_system
-                                 000002e1 0002(000000e4:.text)
+                                 00000299 0002(000000e4:.text)
                  _bsp_init_hardware
-                                 000002e8 0002(00000144:.text)
+                                 000002a0 0002(00000144:.text)
 0008 r_bsp_common
      SECTION=.textf
                  _R_BSP_GetFclkFreqHz
-                                 000002ec
+                                 000002a4
                  _R_BSP_SoftwareDelay
-                                 000002f0
+                                 000002a8
      SECTION=.const
                  _g_bsp_delay_time
-                                 00003000 0008(00000331:.textf)
-                                          0008(000003fd:.textf)
+                                 00003000 0008(000002e9:.textf)
+                                          0008(000003b5:.textf)
 0009 mcu_clocks
      SECTION=.textf
                  _get_fclk_freq_hz
-                                 00000504 0008(000002ed:.textf)
-                                          0008(000002f6:.textf)
+                                 000004bc 0008(000002a5:.textf)
+                                          0008(000002ae:.textf)
                  _mcu_clock_setup
-                                 0000056d 0007(000002e5:.textf)
+                                 00000525 0007(0000029d:.textf)
      SECTION=.const
                  _g_fih_hz
-                                 00003018 0009(0000052a:.textf)
+                                 00003018 0009(000004e2:.textf)
                  _g_fim_hz
-                                 00003058 0009(00000536:.textf)
+                                 00003058 0009(000004ee:.textf)
 0010 memset
      SECTION=.RLIB
                  _memset
-                                 00000592 0004(000001e1:.textf)
+                                 0000054a 0004(000001c3:.textf)
+                                          0004(000001eb:.textf)
+                                          0004(00000215:.textf)
+                                          0004(00000243:.textf)
+                                          0004(0000026c:.textf)
 0011 _COM_llmul
      SECTION=.RLIB
                  __COM_llmul
-                                 000005a0 0008(000003e8:.textf)
+                                 00000558 0008(000003a0:.textf)
                  __REL_llmul_addh
-                                 000005d8 0011(000005bd:.RLIB)
-                                          0011(000005d2:.RLIB)
+                                 00000590 0011(00000575:.RLIB)
+                                          0011(0000058a:.RLIB)
 0012 _COM_ulldiv
      SECTION=.RLIB
                  __COM_ulldiv
-                                 000005ea 0008(00000370:.textf)
-                                          0008(00000419:.textf)
-                                          0008(0000049d:.textf)
-0013 free
-     SECTION=.SLIB
-                 _free
-                                 00000897 0004(0000022d:.textf)
-                                          0004(00000262:.textf)
-                 __REL_rlsmem
-                                 000008a8
-0014 malloc
+                                 000005a2 0008(00000328:.textf)
+                                          0008(000003d1:.textf)
+                                          0008(00000455:.textf)
+0013 malloc
      SECTION=.SLIB
                  _malloc
-                                 0000096f 0004(000001bf:.textf)
-                                          0004(00000234:.textf)
-                                          0004(00000269:.textf)
-                                          0004(00000282:.textf)
-                                          0004(0000029b:.textf)
+                                 0000084f 0004(000001a3:.textf)
+                                          0004(000001cc:.textf)
+                                          0004(000001f4:.textf)
+                                          0004(0000021d:.textf)
+                                          0004(0000024b:.textf)
                  __REL_getmem
-                                 00000997 0014(00000983:.SLIB)
-0015 _COM_lmul
+                                 00000877 0013(00000863:.SLIB)
+0014 _COM_lmul
      SECTION=.RLIB
                  __COM_lmul
-                                 00000614 0011(000005b9:.RLIB)
-                                          0011(000005ce:.RLIB)
-0016 _COM_mulul
+                                 000005cc 0011(00000571:.RLIB)
+                                          0011(00000586:.RLIB)
+0015 _COM_mulul
      SECTION=.RLIB
                  __COM_mulul
-                                 0000062f 0011(000005b0:.RLIB)
-0017 _REL_lldiv
+                                 000005e7 0011(00000568:.RLIB)
+0016 _REL_lldiv
      SECTION=.RLIB
                  __REL_lldiv
-                                 000006a8 0012(00000611:.RLIB)
-0018 _REL_mdata
+                                 00000660 0012(000005c9:.RLIB)
+0017 _REL_mdata
      SECTION=.dataR
                  __mnext
-                                 000f4028 0014(000009f8:.SLIB)
-                                          0014(000009fd:.SLIB)
+                                 000f4034 0013(000008d8:.SLIB)
+                                          0013(000008dd:.SLIB)
                  __pool
-                                 000f402a 0014(00000a06:.SLIB)
-                                          0014(00000a0f:.SLIB)
-                                          0014(00000a18:.SLIB)
-                                          0014(00000a23:.SLIB)
+                                 000f4036 0013(000008e6:.SLIB)
+                                          0013(000008ef:.SLIB)
+                                          0013(000008f8:.SLIB)
+                                          0013(00000903:.SLIB)
                  __memt
-                                 000f402e 0013(000008ba:.SLIB)
+                                 000f403a 0013(0000088b:.SLIB)
+                                          0013(000008bb:.SLIB)
                                           0013(000008bf:.SLIB)
-                                          0013(000008c8:.SLIB)
-                                          0013(00000938:.SLIB)
-                                          0014(000009ab:.SLIB)
-                                          0014(000009db:.SLIB)
-                                          0014(000009df:.SLIB)
      SECTION=.data
-0019 _COM_mului
+0018 _COM_mului
      SECTION=.RLIB
                  __COM_mului
-                                 00000893 0016(00000635:.RLIB)
-                                          0016(00000644:.RLIB)
-                                          0016(0000065a:.RLIB)
-                                          0016(00000677:.RLIB)
-0020 rlink_generates_01
+                                 0000084b 0015(000005ed:.RLIB)
+                                          0015(000005fc:.RLIB)
+                                          0015(00000612:.RLIB)
+                                          0015(0000062f:.RLIB)
+0019 rlink_generates_01
      SECTION=.option_byte
-0021 rlink_generates_02
+0020 rlink_generates_02
      SECTION=.monitor1
      SECTION=.monitor2
-0022 rlink_generates_03
+0021 rlink_generates_03
      SECTION=.security_id
-0023 rlink_generates_04
+0022 rlink_generates_04
      SECTION=.vect
-0024 rlink_generates_05
+0023 rlink_generates_05
      SECTION=
                  __s.vect
                                  00000000
@@ -678,7 +686,7 @@ No   Unit Name   Global.Symbol   Location External Infomation
                  __s.data
                                  00000082
                  __e.data
-                                 000000b4
+                                 000000c0
                  __s.option_byte
                                  000000c0
                  __e.option_byte
@@ -698,15 +706,15 @@ No   Unit Name   Global.Symbol   Location External Infomation
                  __e.text
                                  0000015b
                  __e.textf
-                                 00000592
+                                 0000054a
                  __s.RLIB
-                                 00000592
+                                 0000054a
                  __e.RLIB
-                                 00000897
+                                 0000084f
                  __s.SLIB
-                                 00000897
+                                 0000084f
                  __e.SLIB
-                                 00000a29
+                                 00000909
                  __s.const
                                  00003000
                  __e.const
@@ -724,7 +732,7 @@ No   Unit Name   Global.Symbol   Location External Infomation
                  __s.dataR
                                  000f4000
                  __e.dataR
-                                 000f4032
+                                 000f403e
                  __STACK_ADDR_END
                                  000f4700 0002(000000dd:.text)
                  __s.sbss

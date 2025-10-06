@@ -43,13 +43,21 @@ char _REL_sysheap[SIZEOF_HEAP];
 /* 定义堆区大小变量，供库函数使用 */
 size_t _REL_sizeof_sysheap = SIZEOF_HEAP;
 
-volatile uint16_t  g_size       = 0x20;    // 申请大小（可改）
+volatile uint16_t  g_size1       = 5;    // 申请大小（可改）
+volatile uint16_t  g_size2       = 15;    // 申请大小（可改）
+volatile uint16_t  g_size3       = 30;    // 申请大小（可改）
+volatile uint16_t  g_size4       = 50;    // 申请大小（可改）
+volatile uint16_t  g_size5       = 100;    // 申请大小（可改）
 volatile uintptr_t g_addr1      = 0;      // 第一次 malloc 得到的地址
 volatile uintptr_t g_addr2      = 0;      // 第二次 malloc 得到的地址（同尺寸）
 volatile uintptr_t g_addr3      = 0;      // 第二次 malloc 得到的地址（同尺寸）
 volatile uintptr_t g_addr4      = 0;      // 第二次 malloc 得到的地址（同尺寸）
 volatile uintptr_t g_addr5      = 0;      // 第二次 malloc 得到的地址（同尺寸）
-volatile uint8_t   g_pat        = 0x3;   // 写入图案
+volatile uint8_t   g_pat1        = 0x1;   // 写入图案
+volatile uint8_t   g_pat2        = 0x2;   // 写入图案
+volatile uint8_t   g_pat3        = 0x3;   // 写入图案
+volatile uint8_t   g_pat4        = 0x4;   // 写入图案
+volatile uint8_t   g_pat5        = 0x5;   // 写入图案
 volatile uint16_t  g_sum_w      = 0;      // 写入后的8bit累加和
 volatile uint16_t  g_sum_r      = 0;      // 读回后的8bit累加和
 volatile uint16_t  g_mis_cnt    = 0;      // 与图案不一致的字节数（应为0）
@@ -58,47 +66,52 @@ volatile uint8_t   g_reused     = 0;      // 地址是否复用( g_addr2 == g_ad
 volatile uint16_t  g_fail_code  = 0;      // 0=无错；101 malloc1空；201写读不一致；301 malloc2空
 volatile uint32_t  g_done_sig   = 0;      // 结束标志：0xA55A23 表示流程完成
 
-static uint16_t sum8(const uint8_t *p, uint16_t n){
-    uint16_t s=0; for(uint16_t i=0;i<n;i++) s=(uint16_t)(s+p[i]); return s;
-}
 
 void main(void)
 {
-    uint8_t *p = (uint8_t*)malloc(g_size);
+    uint8_t *p = (uint8_t*)malloc(g_size1);
+    BSP_NOP();
     if(!p){ g_fail_code=101; goto END; }
     g_addr1 = (uintptr_t)p;
 
-    // 写入固定图案并逐字节校验
-    memset(p, g_pat, g_size);
-    g_sum_w = sum8(p, g_size);
-    g_mis_cnt = 0;
-    for(uint16_t i=0;i<g_size;i++) if(p[i]!=g_pat) g_mis_cnt++;
-    g_sum_r = sum8(p, g_size);
-    if(g_mis_cnt!=0 || g_sum_r!=g_sum_w){ g_fail_code=201; goto END; }
-    g_write_ok = 1;
+    memset(p, g_pat1, g_size1);
+    BSP_NOP();
 
     // 释放该块
-    free(p); p = 0;
+ //   free(p); p = 0;
+    BSP_NOP();
 
     // 再次按同尺寸申请，观察地址是否复用
-    p = (uint8_t*)malloc(g_size);
-    if(!p){ g_fail_code=301; goto END; }
+    p = (uint8_t*)malloc(g_size2);
+    if(!p){ g_fail_code=201; goto END; }
     g_addr2 = (uintptr_t)p;
-    g_reused = (g_addr2 == g_addr1) ? 1u : 0u;
 
-    free(p); p = 0;
+    memset(p, g_pat2, g_size2);
+    BSP_NOP();
 
-    p = (uint8_t*)malloc(0x50);
-    if(!p){ g_fail_code=401; goto END; }
+ //   free(p); p = 0;
+    BSP_NOP();
+
+    p = (uint8_t*)malloc(g_size3);
+    BSP_NOP();
+    if(!p){ g_fail_code=301; goto END; }
     g_addr3 = (uintptr_t)p;
+    memset(p, g_pat3, g_size3);
+    BSP_NOP();
 
-    p = (uint8_t*)malloc(0x50);
-    if(!p){ g_fail_code=501; goto END; }
+    p = (uint8_t*)malloc(g_size4);
+    BSP_NOP();
+    if(!p){ g_fail_code=401; goto END; }
     g_addr4 = (uintptr_t)p;
+    memset(p, g_pat4, g_size4);
+    BSP_NOP();
 
-    p = (uint8_t*)malloc(0x40);
-    if(!p){ g_fail_code=601; goto END; }
+    p = (uint8_t*)malloc(g_size5);
+    BSP_NOP();
+    if(!p){ g_fail_code=501; goto END; }
     g_addr5 = (uintptr_t)p;
+    memset(p, g_pat5, g_size5);
+    BSP_NOP();
 
 
 END:
