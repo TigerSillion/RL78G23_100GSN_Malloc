@@ -10,7 +10,7 @@
 
 ## 1. 先分清三件事：芯片 RAM、静态堆区、malloc 的有效负载
 
-![历史 MAP 中堆区和变量的位置](docs/heap-map.svg)
+![历史 MAP 中堆区和变量的位置](docs/heap-map-zh.svg)
 
 硬件选的是 R7F100GSNxFB（RL78/G23、128 引脚）；瑞萨 [数据手册](https://www.renesas.com/en/document/dst/rl78g23-datasheet-rev140#page=3) 给出的 GSN 容量是 768 KiB Code Flash、8 KiB Data Flash、48 KiB RAM。这不意味着 C 库的 malloc 能申请 48 KiB。
 
@@ -43,7 +43,7 @@ MAP 的 RAMDATA = 0x184 = 388 B，正好 336 + 52；不等于 CPU 全部 RAM 已
 
 ## 2. 五次分配，到底做了什么？
 
-![申请顺序、内存负载与指针寿命](docs/allocation-flow.svg)
+![申请顺序、内存负载与指针寿命](docs/allocation-flow-zh.svg)
 
 看 [main 函数](src/RL78G23_100GSN_Malloc.c#L68-L118) 和 [参数定义](src/RL78G23_100GSN_Malloc.c#L44-L65)。默认序列不是五次相同大小的申请，而是：
 
